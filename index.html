@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16"><title>CONTO EMBED — Browser capabilities for the web</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<header class="topbar">
+<a class="brand" href="#"><span class="logo">C</span><span>CONTO<small>EMBED</small></span></a>
+<nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#developers">Developers</a></nav>
+<a class="toplink" href="#builder">Get embed code ↗</a>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow"><i></i> BROWSER CAPABILITIES FOR THE WEB</div>
+<h1>Your website.<br><span>More capable.</span></h1>
+<p class="lead">Add browser-powered experiences to your website with one small script. Give visitors clear choices about what they share, with permission prompts controlled by their browser.</p>
+<div class="actions"><a class="primary" href="#builder">Build your embed <b>→</b></a><a class="secondary" href="#how">Explore the platform</a></div>
+<div class="meta"><span>● LOCAL-FIRST BY DESIGN</span><span>HTTPS required for most capabilities</span></div>
+<div class="mock">
+<div class="mockbar"><span>● ● ●</span><span>CONTO EMBED / LIVE DEMO</span><span class="secure">● SECURE CONTEXT</span></div>
+<div class="mockbody"><aside><div class="mini">C</div><b>Overview</b><span>Permissions</span><span>API tools</span><span>Embed settings</span><small>CONTO EMBED v0.1</small></aside>
+<div class="mockmain"><div class="mocktitle"><div><small>WORKSPACE / DEMO</small><h3>Browser capabilities</h3></div><em>● READY</em></div>
+<div class="capgrid">
+<div class="cap"><i>◉</i><b>Camera</b><small>Visitor-controlled</small><label>Available</label></div>
+<div class="cap"><i>♫</i><b>Microphone</b><small>Visitor-controlled</small><label>Available</label></div>
+<div class="cap"><i>⌖</i><b>Location</b><small>Visitor-controlled</small><label>Available</label></div>
+<div class="cap"><i>♧</i><b>Notifications</b><small>Browser permission</small><label>Available</label></div>
+</div><div class="mockfoot"><span><small>EMBED STATUS</small><b>Waiting for visitor action</b></span><div class="bars">▂ ▅ ▃ ▆ ▄ ▇ ▃ ▅ ▂ ▆</div></div>
+</div></div></div>
+</section>
+<section id="features" class="section">
+<div class="tag">01 / CAPABILITIES</div><h2>Browser features.<br><span>Without the mystery.</span></h2>
+<p class="copy">CONTO EMBED provides a developer-friendly layer over browser APIs. The visitor stays in control: sensitive capabilities require a real browser permission or a user gesture.</p>
+<div class="features">
+<article><i>◉</i><h3>Camera & microphone</h3><p>Request media access for video calls, capture tools and voice experiences.</p><small>MEDIA DEVICES API</small></article>
+<article><i>⌖</i><h3>Location</h3><p>Ask for a visitor's location only when your feature needs it.</p><small>GEOLOCATION API</small></article>
+<article><i>♧</i><h3>Notifications</h3><p>Request notification permission and show notifications where supported.</p><small>NOTIFICATIONS API</small></article>
+<article><i>▣</i><h3>Screen sharing</h3><p>Let visitors deliberately choose a screen, window or tab to share.</p><small>SCREEN CAPTURE API</small></article>
+<article><i>⇄</i><h3>API requests</h3><p>Call your own backend or permitted public APIs with normal web security rules.</p><small>FETCH API</small></article>
+<article><i>⌘</i><h3>Permission status</h3><p>Check supported permission states and explain how visitors can change them.</p><small>PERMISSIONS API</small></article>
+</div></section>
+<section id="how" class="section split">
+<div><div class="tag">02 / THE MODEL</div><h2>Permission-first.<br><span>Every time.</span></h2><p class="copy">An embedded script cannot silently unlock a visitor's camera, microphone or location. The browser controls access for the website's origin. CONTO makes that flow easier to integrate and understand.</p>
+<ul><li>Clear visitor-triggered requests</li><li>Native browser permission prompts</li><li>No hidden camera or microphone activation</li><li>HTTPS required for secure APIs</li></ul></div>
+<div class="permission"><div class="phead">CONTO / PERMISSION PREVIEW <span>● LIVE DEMO</span></div><div class="pbody"><div class="shield">✓</div><h3>Your choice matters.</h3><p>This demo explains a permission before asking the browser.</p>
+<div class="prow"><span>◉ Camera</span><button data-demo="camera">Try request</button></div>
+<div class="prow"><span>⌖ Location</span><button data-demo="location">Try request</button></div>
+<div class="prow"><span>♧ Notifications</span><button data-demo="notifications">Try request</button></div>
+<div id="demo-output" class="output">No permission requested yet.</div></div></div>
+</section>
+<section id="builder" class="section">
+<div class="tag">03 / EMBED BUILDER</div><h2>One script.<br><span>Your own experience.</span></h2>
+<p class="copy">Choose a project name and copy the starter snippet. Host the SDK file on your own site or use the hosted path after deployment.</p>
+<div class="builder">
+<label for="project-name">PROJECT NAME</label><input id="project-name" value="My website" maxlength="40">
+<label>CAPABILITIES TO INCLUDE</label>
+<div class="toggles">
+<label><input type="checkbox" value="camera" checked> Camera</label><label><input type="checkbox" value="microphone" checked> Microphone</label><label><input type="checkbox" value="location" checked> Location</label><label><input type="checkbox" value="notifications" checked> Notifications</label><label><input type="checkbox" value="screen" checked> Screen sharing</label><label><input type="checkbox" value="api" checked> API requests</label>
+</div>
+<div class="codehead"><span>HTML EMBED SNIPPET</span><button id="copy-code">COPY CODE ↗</button></div><pre><code id="snippet"></code></pre>
+<p class="note">Call capabilities from a visitor action, such as a button click. The SDK cannot grant permissions automatically.</p>
+</div></section>
+<section class="section">
+<div class="tag">04 / DEPLOYMENT</div><h2>Local capabilities.<br><span>Cloud services when needed.</span></h2>
+<div class="modes"><article><small>LOCAL / IN THE VISITOR'S BROWSER</small><h3>Direct browser APIs</h3><p>Camera, microphone, location, notifications and screen sharing run in the visitor's browser under your website's origin and permissions.</p><b>Recommended for device features.</b></article><article><small>CLOUD / YOUR BACKEND</small><h3>Server-side API work</h3><p>Use your own server or the optional Cloudflare Worker starter for API calls that need secrets, authentication or server-side processing.</p><b>Never put private API keys in frontend code.</b></article></div>
+</section>
+<section id="developers" class="section docs"><div class="tag">05 / FOR DEVELOPERS</div><h2>Built to be <span>integrated.</span></h2>
+<div class="docrow"><div><h3>Small JavaScript SDK</h3><p>Use CONTO.requestCamera(), CONTO.getLocation() and other browser-native helpers.</p></div><a href="README.md">Read setup guide ↗</a></div>
+<div class="docrow"><div><h3>Cloudflare Worker starter</h3><p>Optional backend template with an explicit host allowlist for outbound API requests.</p></div><a href="api/worker.js">View worker ↗</a></div>
+<div class="docrow"><div><h3>Browser limitations</h3><p>Embedded content may need iframe Permissions Policy and host-page configuration. Some APIs are unavailable in some browsers.</p></div><a href="docs/permissions.md">Read permissions guide ↗</a></div>
+</section>
+</main>
+<footer><a class="brand" href="#"><span class="logo">C</span><span>CONTO<small>EMBED</small></span></a><span>Browser capabilities for developers.</span><span>© 2026 CONTO</span></footer>
+<script src="app.js"></script>
+</body></html>

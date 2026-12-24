@@ -1,0 +1,7 @@
+name = "conto-embed-api"
+main = "api/worker.js"
+compatibility_date = "2026-12-24"
+
+[vars]
+# Replace with exact API hostnames the Worker may contact.
+ALLOWED_HOSTS = "api.example.com"
