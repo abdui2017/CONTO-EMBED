@@ -1,101 +1,87 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>CONTO EMBED</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<title>CONTO EMBED — Browser capabilities for the web</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">C</span><span>CONTO <b>EMBED</b></span></a>
-    <div class="top-actions"><span class="status"><i></i> Workspace ready</span><button class="ghost" id="exportProject">Export project</button></div>
-  </header>
-  <div class="shell">
-    <aside class="rail">
-      <button class="nav active" data-page="home" title="Home">⌂</button>
-      <button class="nav" data-page="api" title="API Maker">⌘</button>
-      <button class="nav" data-page="browser" title="Browser tools">▣</button>
-      <button class="nav" data-page="html" title="HTML Studio">‹ ›</button>
-      <div class="rail-bottom">CE</div>
-    </aside>
-    <main>
-      <section class="page active" id="page-home">
-        <div class="hero">
-          <div class="eyebrow">YOUR WEBSITE TOOLKIT</div>
-          <h1>Build beyond<br><span>the page.</span></h1>
-          <p>Make APIs, embed useful browser-style tools, and create HTML widgets for any website.</p>
-          <div class="hero-actions"><button class="primary" data-go="api">Open API Maker</button><button class="secondary" data-go="html">Open HTML Studio</button></div>
-          <div class="hero-glow"></div>
-        </div>
-        <div class="section-head"><div><div class="eyebrow">WORKSPACE</div><h2>Your tools</h2></div><span class="muted">Everything runs in this browser</span></div>
-        <div class="cards">
-          <button class="tool-card" data-go="api"><span class="card-icon purple">⌘</span><b>API Maker</b><small>Design an endpoint, test requests, export a Cloudflare Worker.</small><span class="card-link">Open tool →</span></button>
-          <button class="tool-card" data-go="browser"><span class="card-icon blue">▣</span><b>Browser Sidebar</b><small>Add quick tools and extension-style panels to an embedded page.</small><span class="card-link">Open tool →</span></button>
-          <button class="tool-card" data-go="html"><span class="card-icon cyan">‹ ›</span><b>HTML Studio</b><small>Edit a ready-made HTML widget and preview it live.</small><span class="card-link">Open tool →</span></button>
-        </div>
-      </section>
-
-      <section class="page" id="page-api">
-        <div class="page-title"><div><div class="eyebrow">DEVELOPER TOOLS</div><h1>API Maker</h1><p>Create an API definition, test a request, and export deployable Worker code.</p></div><span class="pill">No account needed</span></div>
-        <div class="two-col">
-          <div class="panel">
-            <h3>Endpoint settings</h3>
-            <label>API name<input id="apiName" value="My CONTO API"></label>
-            <label>Endpoint path<input id="apiPath" value="/api/hello"></label>
-            <label>HTTP method<select id="apiMethod"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></label>
-            <label>Response JSON<textarea id="apiResponse" rows="7">{
-  "message": "Hello from CONTO!",
-  "success": true
-}</textarea></label>
-            <button class="primary full" id="generateApi">Generate API code</button>
-          </div>
-          <div class="panel">
-            <div class="panel-head"><h3>Request tester</h3><span class="tiny-tag">LIVE TEST</span></div>
-            <label>Request URL<input id="testUrl" placeholder="https://your-api.example.com/api/hello"></label>
-            <label>Method<select id="testMethod"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></label>
-            <label>Request body<textarea id="testBody" rows="3" placeholder='{"name":"Alex"}'></textarea></label>
-            <button class="secondary full" id="sendRequest">Send request</button>
-            <pre class="output" id="apiOutput">Response will appear here…</pre>
-            <p class="hint">Testing calls the URL you enter. A browser CORS policy may block some APIs.</p>
-          </div>
-        </div>
-        <div class="panel code-panel"><div class="panel-head"><h3>Cloudflare Worker export</h3><button class="small" id="copyWorker">Copy code</button></div><pre id="workerCode" class="code">Choose “Generate API code” to create your Worker.</pre><button class="primary" id="downloadWorker">Download worker.js</button></div>
-      </section>
-
-      <section class="page" id="page-browser">
-        <div class="page-title"><div><div class="eyebrow">EMBEDDABLE BROWSER TOOLS</div><h1>Browser Sidebar</h1><p>A compact Opera-style sidebar that can be embedded in your own website.</p></div><span class="pill">Widget builder</span></div>
-        <div class="browser-layout">
-          <div class="browser-demo">
-            <div class="fake-browser"><span>● ● ●</span><div>yourwebsite.example</div><span>↗</span></div>
-            <div class="demo-body"><div class="demo-site"><div class="demo-site-logo">YOUR SITE</div><h2>Your website content</h2><p>Your normal website stays here. The sidebar sits alongside it.</p><div class="demo-lines"></div></div>
-              <div class="demo-sidebar"><div class="demo-side-top">CONTO <b>TOOLS</b></div><button class="side-tool selected" data-tool="Notes">▤ <span>Notes</span></button><button class="side-tool" data-tool="Calculator">＋ <span>Calculator</span></button><button class="side-tool" data-tool="Quick links">↗ <span>Quick links</span></button><button class="side-tool" data-tool="About">ⓘ <span>About</span></button><div class="demo-tool-content" id="demoToolContent"><b>Notes</b><textarea placeholder="Write a note…"></textarea></div></div>
-            </div>
-          </div>
-          <div class="panel">
-            <h3>Configure sidebar</h3>
-            <label>Widget title<input id="widgetTitle" value="CONTO Tools"></label>
-            <label>Accent colour<input id="widgetColor" type="color" value="#8067ff"></label>
-            <label>Website embed width<select id="widgetWidth"><option value="320">320px</option><option value="360">360px</option><option value="400">400px</option></select></label>
-            <p class="hint">The exported widget uses an iframe so its styles stay separate from the host website.</p>
-            <button class="primary full" id="downloadWidget">Download sidebar widget</button>
-            <button class="secondary full" id="copyEmbed">Copy embed snippet</button>
-            <pre class="output" id="embedSnippet">&lt;iframe src="conto-sidebar.html" title="CONTO Tools"&gt;&lt;/iframe&gt;</pre>
-          </div>
-        </div>
-      </section>
-
-      <section class="page" id="page-html">
-        <div class="page-title"><div><div class="eyebrow">WIDGET DEVELOPMENT</div><h1>HTML Studio</h1><p>Edit a starter template, preview it, and export an embeddable HTML file.</p></div><span class="pill">Live preview</span></div>
-        <div class="editor-grid">
-          <div class="panel editor-panel"><div class="panel-head"><h3>index.html</h3><button class="small" id="resetHtml">Reset template</button></div><textarea id="htmlEditor" class="editor" spellcheck="false"></textarea><div class="editor-actions"><button class="secondary" id="refreshPreview">Refresh preview</button><button class="primary" id="downloadHtml">Download HTML</button></div></div>
-          <div class="panel preview-panel"><div class="panel-head"><h3>Preview</h3><span class="tiny-tag">SANDBOXED</span></div><iframe id="htmlPreview" title="HTML preview" sandbox="allow-scripts"></iframe></div>
-        </div>
-        <div class="panel"><h3>Embed this widget</h3><p class="muted">Upload the exported HTML file to your website, then use this snippet (replace the file URL).</p><pre class="output">&lt;iframe src="https://your-site.example/widget.html" width="100%" height="400" style="border:0"&gt;&lt;/iframe&gt;</pre></div>
-      </section>
-      <footer>CONTO EMBED <span>Build useful things. Keep control of your code.</span></footer>
-    </main>
+<div class="glow g1"></div><div class="glow g2"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="logo">C</span><span>CONTO<small>EMBED</small></span></a>
+  <nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#developers">Developers</a></nav>
+  <a class="toplink" href="#builder">Get embed code ↗</a>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow"><i></i> BROWSER CAPABILITIES FOR THE WEB</div>
+  <h1>Your website.<br><span>More capable.</span></h1>
+  <p class="lead">Add browser-powered experiences to your website with one small script. Visitors stay in control of their browser permissions.</p>
+  <div class="actions"><a class="primary" href="#builder">Build your embed <b>→</b></a><a class="secondary" href="#how">Explore the platform</a></div>
+  <div class="meta"><span>● LOCAL-FIRST BY DESIGN</span><span>HTTPS required for most capabilities</span></div>
+  <div class="mock">
+    <div class="mockbar"><span>● ● ●</span><span>CONTO EMBED / DEVELOPER WORKSPACE</span><span class="secure">● SECURE CONTEXT</span></div>
+    <div class="mockbody"><aside><div class="mini">C</div><b>Overview</b><span>Permissions</span><span>API tools</span><span>Embed settings</span><small>CONTO EMBED v0.2</small></aside>
+    <div class="mockmain"><div class="mocktitle"><div><small>WORKSPACE / SDK</small><h3>Browser capabilities</h3></div><em>● READY</em></div>
+      <div class="capgrid">
+        <div class="cap"><i>◉</i><b>Camera</b><small>Visitor-controlled</small><label>Available</label></div>
+        <div class="cap"><i>♫</i><b>Microphone</b><small>Visitor-controlled</small><label>Available</label></div>
+        <div class="cap"><i>⌖</i><b>Location</b><small>Visitor-controlled</small><label>Available</label></div>
+        <div class="cap"><i>♧</i><b>Notifications</b><small>Browser permission</small><label>Available</label></div>
+      </div><div class="mockfoot"><span><small>EMBED STATUS</small><b>Ready for visitor action</b></span><div class="bars">▂ ▅ ▃ ▆ ▄ ▇ ▃ ▅ ▂ ▆</div></div>
+    </div></div>
   </div>
-  <script src="app.js"></script>
-</body>
-</html>
+</section>
+<section id="features" class="section">
+  <div class="tag">01 / CAPABILITIES</div><h2>Browser features.<br><span>Without the mystery.</span></h2>
+  <p class="copy">CONTO EMBED is a JavaScript SDK that gives websites a clean interface to supported browser APIs. It does not replace Chrome or bypass website security.</p>
+  <div class="features">
+    <article><i>◉</i><h3>Camera & microphone</h3><p>Request media access for video calls, capture tools and voice experiences.</p><small>MEDIA DEVICES API</small></article>
+    <article><i>⌖</i><h3>Location</h3><p>Ask for a visitor's location only when your feature needs it.</p><small>GEOLOCATION API</small></article>
+    <article><i>♧</i><h3>Notifications</h3><p>Request notification permission where supported.</p><small>NOTIFICATIONS API</small></article>
+    <article><i>▣</i><h3>Screen sharing</h3><p>Let visitors choose a screen, window or tab to share.</p><small>SCREEN CAPTURE API</small></article>
+    <article><i>⇄</i><h3>API requests</h3><p>Call your own backend or APIs that permit your website through CORS.</p><small>FETCH API</small></article>
+    <article><i>⌘</i><h3>Permission status</h3><p>Check supported permission states and explain how visitors can change them.</p><small>PERMISSIONS API</small></article>
+  </div>
+</section>
+<section id="how" class="section split">
+  <div><div class="tag">02 / THE MODEL</div><h2>Permission-first.<br><span>Every time.</span></h2><p class="copy">An embedded script cannot silently unlock a visitor's camera, microphone or location. The browser controls access for the website's origin.</p>
+  <ul><li>Requests happen after a visitor action</li><li>Native browser permission prompts</li><li>No hidden camera or microphone activation</li><li>HTTPS required for secure APIs</li></ul></div>
+  <div class="permission"><div class="phead">CONTO / PERMISSION PREVIEW <span>● LIVE DEMO</span></div><div class="pbody"><div class="shield">✓</div><h3>Your choice matters.</h3><p>This demo asks the browser only after you press a button.</p>
+    <div class="prow"><span>◉ Camera</span><button data-demo="camera">Try request</button></div>
+    <div class="prow"><span>⌖ Location</span><button data-demo="location">Try request</button></div>
+    <div class="prow"><span>♧ Notifications</span><button data-demo="notifications">Try request</button></div>
+    <div id="demo-output" class="output">No permission requested yet.</div>
+  </div></div>
+</section>
+<section id="builder" class="section">
+  <div class="tag">03 / EMBED BUILDER</div><h2>One script.<br><span>Your own experience.</span></h2>
+  <p class="copy">Choose the capabilities you need, then copy a complete HTML example. The SDK URL below matches this GitHub Pages repository.</p>
+  <div class="builder">
+    <label for="project-name">PROJECT NAME</label><input id="project-name" value="My website" maxlength="40">
+    <label>CAPABILITIES TO INCLUDE</label>
+    <div class="toggles">
+      <label><input type="checkbox" value="camera" checked> Camera</label>
+      <label><input type="checkbox" value="microphone" checked> Microphone</label>
+      <label><input type="checkbox" value="location" checked> Location</label>
+      <label><input type="checkbox" value="notifications" checked> Notifications</label>
+      <label><input type="checkbox" value="screen" checked> Screen sharing</label>
+      <label><input type="checkbox" value="api" checked> API requests</label>
+    </div>
+    <div class="codehead"><span>COMPLETE HTML EMBED SNIPPET</span><button id="copy-code">COPY CODE ↗</button></div>
+    <pre><code id="snippet"></code></pre>
+    <p class="note">The generated example includes the required buttons and video element. Put it in an HTTPS website. Visitors must approve sensitive browser permissions.</p>
+  </div>
+</section>
+<section id="developers" class="section docs"><div class="tag">04 / FOR DEVELOPERS</div><h2>Built to be <span>integrated.</span></h2>
+  <div class="docrow"><div><h3>JavaScript SDK</h3><p>Use CONTO.requestCamera(), CONTO.getLocation() and other browser-native helpers.</p></div><a href="README.md">Read setup guide ↗</a></div>
+  <div class="docrow"><div><h3>Cloudflare Worker starter</h3><p>Optional backend template with an explicit hostname allowlist.</p></div><a href="api/worker.js">View worker ↗</a></div>
+  <div class="docrow"><div><h3>Browser limitations</h3><p>Read about permissions, iframe policies, CORS and secure contexts.</p></div><a href="docs/permissions.md">Read permissions guide ↗</a></div>
+</section>
+</main>
+<footer><a class="brand" href="#"><span class="logo">C</span><span>CONTO<small>EMBED</small></span></a><span>Browser capabilities for developers.</span><span>© 2026 CONTO</span></footer>
+<script src="conto.js"></script>
+<script src="app.js"></script>
+</body></html>
