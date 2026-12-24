@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CONTO EMBED</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CONTO <b>EMBED</b></span></a>
+    <div class="top-actions"><span class="status"><i></i> Workspace ready</span><button class="ghost" id="exportProject">Export project</button></div>
+  </header>
+  <div class="shell">
+    <aside class="rail">
+      <button class="nav active" data-page="home" title="Home">⌂</button>
+      <button class="nav" data-page="api" title="API Maker">⌘</button>
+      <button class="nav" data-page="browser" title="Browser tools">▣</button>
+      <button class="nav" data-page="html" title="HTML Studio">‹ ›</button>
+      <div class="rail-bottom">CE</div>
+    </aside>
+    <main>
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="eyebrow">YOUR WEBSITE TOOLKIT</div>
+          <h1>Build beyond<br><span>the page.</span></h1>
+          <p>Make APIs, embed useful browser-style tools, and create HTML widgets for any website.</p>
+          <div class="hero-actions"><button class="primary" data-go="api">Open API Maker</button><button class="secondary" data-go="html">Open HTML Studio</button></div>
+          <div class="hero-glow"></div>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">WORKSPACE</div><h2>Your tools</h2></div><span class="muted">Everything runs in this browser</span></div>
+        <div class="cards">
+          <button class="tool-card" data-go="api"><span class="card-icon purple">⌘</span><b>API Maker</b><small>Design an endpoint, test requests, export a Cloudflare Worker.</small><span class="card-link">Open tool →</span></button>
+          <button class="tool-card" data-go="browser"><span class="card-icon blue">▣</span><b>Browser Sidebar</b><small>Add quick tools and extension-style panels to an embedded page.</small><span class="card-link">Open tool →</span></button>
+          <button class="tool-card" data-go="html"><span class="card-icon cyan">‹ ›</span><b>HTML Studio</b><small>Edit a ready-made HTML widget and preview it live.</small><span class="card-link">Open tool →</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-api">
+        <div class="page-title"><div><div class="eyebrow">DEVELOPER TOOLS</div><h1>API Maker</h1><p>Create an API definition, test a request, and export deployable Worker code.</p></div><span class="pill">No account needed</span></div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Endpoint settings</h3>
+            <label>API name<input id="apiName" value="My CONTO API"></label>
+            <label>Endpoint path<input id="apiPath" value="/api/hello"></label>
+            <label>HTTP method<select id="apiMethod"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></label>
+            <label>Response JSON<textarea id="apiResponse" rows="7">{
+  "message": "Hello from CONTO!",
+  "success": true
+}</textarea></label>
+            <button class="primary full" id="generateApi">Generate API code</button>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Request tester</h3><span class="tiny-tag">LIVE TEST</span></div>
+            <label>Request URL<input id="testUrl" placeholder="https://your-api.example.com/api/hello"></label>
+            <label>Method<select id="testMethod"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></label>
+            <label>Request body<textarea id="testBody" rows="3" placeholder='{"name":"Alex"}'></textarea></label>
+            <button class="secondary full" id="sendRequest">Send request</button>
+            <pre class="output" id="apiOutput">Response will appear here…</pre>
+            <p class="hint">Testing calls the URL you enter. A browser CORS policy may block some APIs.</p>
+          </div>
+        </div>
+        <div class="panel code-panel"><div class="panel-head"><h3>Cloudflare Worker export</h3><button class="small" id="copyWorker">Copy code</button></div><pre id="workerCode" class="code">Choose “Generate API code” to create your Worker.</pre><button class="primary" id="downloadWorker">Download worker.js</button></div>
+      </section>
+
+      <section class="page" id="page-browser">
+        <div class="page-title"><div><div class="eyebrow">EMBEDDABLE BROWSER TOOLS</div><h1>Browser Sidebar</h1><p>A compact Opera-style sidebar that can be embedded in your own website.</p></div><span class="pill">Widget builder</span></div>
+        <div class="browser-layout">
+          <div class="browser-demo">
+            <div class="fake-browser"><span>● ● ●</span><div>yourwebsite.example</div><span>↗</span></div>
+            <div class="demo-body"><div class="demo-site"><div class="demo-site-logo">YOUR SITE</div><h2>Your website content</h2><p>Your normal website stays here. The sidebar sits alongside it.</p><div class="demo-lines"></div></div>
+              <div class="demo-sidebar"><div class="demo-side-top">CONTO <b>TOOLS</b></div><button class="side-tool selected" data-tool="Notes">▤ <span>Notes</span></button><button class="side-tool" data-tool="Calculator">＋ <span>Calculator</span></button><button class="side-tool" data-tool="Quick links">↗ <span>Quick links</span></button><button class="side-tool" data-tool="About">ⓘ <span>About</span></button><div class="demo-tool-content" id="demoToolContent"><b>Notes</b><textarea placeholder="Write a note…"></textarea></div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Configure sidebar</h3>
+            <label>Widget title<input id="widgetTitle" value="CONTO Tools"></label>
+            <label>Accent colour<input id="widgetColor" type="color" value="#8067ff"></label>
+            <label>Website embed width<select id="widgetWidth"><option value="320">320px</option><option value="360">360px</option><option value="400">400px</option></select></label>
+            <p class="hint">The exported widget uses an iframe so its styles stay separate from the host website.</p>
+            <button class="primary full" id="downloadWidget">Download sidebar widget</button>
+            <button class="secondary full" id="copyEmbed">Copy embed snippet</button>
+            <pre class="output" id="embedSnippet">&lt;iframe src="conto-sidebar.html" title="CONTO Tools"&gt;&lt;/iframe&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-html">
+        <div class="page-title"><div><div class="eyebrow">WIDGET DEVELOPMENT</div><h1>HTML Studio</h1><p>Edit a starter template, preview it, and export an embeddable HTML file.</p></div><span class="pill">Live preview</span></div>
+        <div class="editor-grid">
+          <div class="panel editor-panel"><div class="panel-head"><h3>index.html</h3><button class="small" id="resetHtml">Reset template</button></div><textarea id="htmlEditor" class="editor" spellcheck="false"></textarea><div class="editor-actions"><button class="secondary" id="refreshPreview">Refresh preview</button><button class="primary" id="downloadHtml">Download HTML</button></div></div>
+          <div class="panel preview-panel"><div class="panel-head"><h3>Preview</h3><span class="tiny-tag">SANDBOXED</span></div><iframe id="htmlPreview" title="HTML preview" sandbox="allow-scripts"></iframe></div>
+        </div>
+        <div class="panel"><h3>Embed this widget</h3><p class="muted">Upload the exported HTML file to your website, then use this snippet (replace the file URL).</p><pre class="output">&lt;iframe src="https://your-site.example/widget.html" width="100%" height="400" style="border:0"&gt;&lt;/iframe&gt;</pre></div>
+      </section>
+      <footer>CONTO EMBED <span>Build useful things. Keep control of your code.</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
